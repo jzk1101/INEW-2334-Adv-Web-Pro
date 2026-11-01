@@ -1,0 +1,931 @@
+{
+  "_id": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+  "client": "Thunder Client",
+  "version": "1.2",
+  "name": "Midterm Inventory Catalog API",
+  "description": "31 ordered requests. Run python seed.py --reset before running collection sequentially.",
+  "dateExported": "2026-11-01T09:46:29+00:00",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "b2786b19-f9db-4671-9bbe-4c18606ad39e",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "01 GET categories: list + counts (200)",
+      "url": "http://127.0.0.1:5000/api/v1/categories",
+      "method": "GET",
+      "sortNum": 1,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "8ab98799-93e6-4a16-9ea5-b533a88985b7",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "02 GET category 1: nested items (200)",
+      "url": "http://127.0.0.1:5000/api/v1/categories/1",
+      "method": "GET",
+      "sortNum": 2,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        },
+        {
+          "type": "json",
+          "custom": "json.item_count",
+          "action": "equals",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "_id": "0329f818-a039-43a4-ac2c-39583d368095",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "03 POST category: create Accessories (201)",
+      "url": "http://127.0.0.1:5000/api/v1/categories",
+      "method": "POST",
+      "sortNum": 3,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 201
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        },
+        {
+          "type": "json",
+          "custom": "json.name",
+          "action": "equals",
+          "value": "Accessories"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Accessories\",\n  \"description\": \"Adapters, cables, and accessories\"\n}"
+      }
+    },
+    {
+      "_id": "42e58618-5d26-4ff7-bd66-0a08fc2fb9ca",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "04 POST category: duplicate Electronics (409)",
+      "url": "http://127.0.0.1:5000/api/v1/categories",
+      "method": "POST",
+      "sortNum": 4,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 409
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Electronics\"\n}"
+      }
+    },
+    {
+      "_id": "4dbdc138-bb67-467a-96eb-d6024ebe686c",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "05 POST category: case-insensitive duplicate (409)",
+      "url": "http://127.0.0.1:5000/api/v1/categories",
+      "method": "POST",
+      "sortNum": 5,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 409
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"electronics\"\n}"
+      }
+    },
+    {
+      "_id": "af427571-09c9-41d6-844a-ce4e490bef40",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "06 PUT category 1: update details (200)",
+      "url": "http://127.0.0.1:5000/api/v1/categories/1",
+      "method": "PUT",
+      "sortNum": 6,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Consumer Electronics\",\n  \"description\": \"Computers and digital gadgets\"\n}"
+      }
+    },
+    {
+      "_id": "8c1525aa-5b90-47d9-bcde-5bc7bbba5666",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "07 GET category 1: verify update (200)",
+      "url": "http://127.0.0.1:5000/api/v1/categories/1",
+      "method": "GET",
+      "sortNum": 7,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        },
+        {
+          "type": "json",
+          "custom": "json.name",
+          "action": "equals",
+          "value": "Consumer Electronics"
+        }
+      ]
+    },
+    {
+      "_id": "baf8f42d-88ab-466f-9780-e1210227248a",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "08 GET category 999: missing ID (404)",
+      "url": "http://127.0.0.1:5000/api/v1/categories/999",
+      "method": "GET",
+      "sortNum": 8,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 404
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "7fa45489-5aed-46d2-bae7-e22992c8a1ff",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "09 POST category: missing name (400)",
+      "url": "http://127.0.0.1:5000/api/v1/categories",
+      "method": "POST",
+      "sortNum": 9,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 400
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"description\": \"Missing required name\"\n}"
+      }
+    },
+    {
+      "_id": "380edc6a-99be-444c-bd12-b14a4894227d",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "10 POST category: name is wrong type (422)",
+      "url": "http://127.0.0.1:5000/api/v1/categories",
+      "method": "POST",
+      "sortNum": 10,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 422
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": 99\n}"
+      }
+    },
+    {
+      "_id": "c4c3586a-6b73-4dc7-979f-3d1c8258253f",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "11 GET items: list all (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items",
+      "method": "GET",
+      "sortNum": 11,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "5edbfb46-2bae-40aa-9aeb-6616a86806e4",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "12 GET item 1: details (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items/1",
+      "method": "GET",
+      "sortNum": 12,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "bec751de-4fb1-4fe8-8479-34fbdb551777",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "13 GET items: filter category_id=1 (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items?category_id=1",
+      "method": "GET",
+      "sortNum": 13,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "8fae6d01-65eb-4906-936e-1090574b1e89",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "14 GET items: status out_of_stock (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items?status=out_of_stock",
+      "method": "GET",
+      "sortNum": 14,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "03dd512f-b44e-4cbb-b9c9-807cb7bd6527",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "15 GET items: combined filters (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items?category_id=2&status=out_of_stock",
+      "method": "GET",
+      "sortNum": 15,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "171a4900-2133-4709-8168-50a37ac230d3",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "16 POST item: create HDMI Cable (201)",
+      "url": "http://127.0.0.1:5000/api/v1/items",
+      "method": "POST",
+      "sortNum": 16,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 201
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        },
+        {
+          "type": "json",
+          "custom": "json.status",
+          "action": "equals",
+          "value": "in_stock"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"HDMI Cable\",\n  \"price\": 12.99,\n  \"stock\": 26,\n  \"category_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "722660d7-6756-4b5d-b565-77a0eb3b13d3",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "17 POST item: duplicate name same category (409)",
+      "url": "http://127.0.0.1:5000/api/v1/items",
+      "method": "POST",
+      "sortNum": 17,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 409
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"price\": 89.99,\n  \"stock\": 1,\n  \"category_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "219dc589-3f3f-478f-901b-dfa36013b931",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "18 POST item: missing stock (400)",
+      "url": "http://127.0.0.1:5000/api/v1/items",
+      "method": "POST",
+      "sortNum": 18,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 400
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Webcam\",\n  \"price\": 49.99,\n  \"category_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "7403499d-7b40-4779-9862-9ffba6ddafce",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "19 POST item: negative stock (422)",
+      "url": "http://127.0.0.1:5000/api/v1/items",
+      "method": "POST",
+      "sortNum": 19,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 422
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Webcam\",\n  \"price\": 49.99,\n  \"stock\": -2,\n  \"category_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "de15faf6-a863-45ec-b4bb-63450f26cfb3",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "20 POST item: invalid price type (422)",
+      "url": "http://127.0.0.1:5000/api/v1/items",
+      "method": "POST",
+      "sortNum": 20,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 422
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Webcam\",\n  \"price\": \"free\",\n  \"stock\": 2,\n  \"category_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "b868fd82-4db8-42ca-a990-852bbb278d87",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "21 POST item: category 999 missing (404)",
+      "url": "http://127.0.0.1:5000/api/v1/items",
+      "method": "POST",
+      "sortNum": 21,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 404
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Webcam\",\n  \"price\": 49.99,\n  \"stock\": 3,\n  \"category_id\": 999\n}"
+      }
+    },
+    {
+      "_id": "3e6fa357-277d-409a-8430-68e288972eb9",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "22 GET items: invalid category_id (422)",
+      "url": "http://127.0.0.1:5000/api/v1/items?category_id=abc",
+      "method": "GET",
+      "sortNum": 22,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 422
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "479ac8c8-ee72-431b-b791-d408d296a28e",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "23 GET items: invalid status (422)",
+      "url": "http://127.0.0.1:5000/api/v1/items?status=available",
+      "method": "GET",
+      "sortNum": 23,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 422
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "0b573915-566b-4b52-b5ee-2b64b9064c4a",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "24 PUT item 1: update stock and status (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items/1",
+      "method": "PUT",
+      "sortNum": 24,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        },
+        {
+          "type": "json",
+          "custom": "json.status",
+          "action": "equals",
+          "value": "out_of_stock"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"price\": 79.99,\n  \"stock\": 0,\n  \"category_id\": 1\n}"
+      }
+    },
+    {
+      "_id": "24728d72-9285-4c31-b046-ba8c8b0a8671",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "25 GET item 1: verify update (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items/1",
+      "method": "GET",
+      "sortNum": 25,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "2ed561c3-4d1c-451b-aab8-2f9a4b5d3bd0",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "26 PUT item 1: incomplete representation (400)",
+      "url": "http://127.0.0.1:5000/api/v1/items/1",
+      "method": "PUT",
+      "sortNum": 26,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 400
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"stock\": 10\n}"
+      }
+    },
+    {
+      "_id": "f1dd5b52-b822-4d50-9f00-085f3bff2b7d",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "27 DELETE item 2: remove one item (200)",
+      "url": "http://127.0.0.1:5000/api/v1/items/2",
+      "method": "DELETE",
+      "sortNum": 27,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "6c100e42-60d7-402b-a1a6-5533bd55a0e9",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "28 GET item 2: verify deletion (404)",
+      "url": "http://127.0.0.1:5000/api/v1/items/2",
+      "method": "GET",
+      "sortNum": 28,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 404
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "4c6842cc-a3ac-47a6-aa35-c4d3d95a84aa",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "29 DELETE category 3: cascade items (200)",
+      "url": "http://127.0.0.1:5000/api/v1/categories/3",
+      "method": "DELETE",
+      "sortNum": 29,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 200
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        },
+        {
+          "type": "json",
+          "custom": "json.deleted_items",
+          "action": "equals",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "_id": "0f1df871-3474-4cc1-a329-836f47f8c9b5",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "30 GET item 5: verify category cascade (404)",
+      "url": "http://127.0.0.1:5000/api/v1/items/5",
+      "method": "GET",
+      "sortNum": 30,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 404
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "1b9fe0fe-e4ff-439a-91a3-321938950d6e",
+      "colId": "3c828f69-8394-4393-8ca3-c49ca7c8bf5e",
+      "name": "31 GET unknown API endpoint: JSON 404",
+      "url": "http://127.0.0.1:5000/api/v1/does-not-exist",
+      "method": "GET",
+      "sortNum": 31,
+      "created": "2026-11-01T09:46:29+00:00",
+      "modified": "2026-11-01T09:46:29+00:00",
+      "tests": [
+        {
+          "type": "status",
+          "custom": "status",
+          "action": "equals",
+          "value": 404
+        },
+        {
+          "type": "header",
+          "custom": "header.content-type",
+          "action": "contains",
+          "value": "application/json"
+        }
+      ]
+    }
+  ]
+}
