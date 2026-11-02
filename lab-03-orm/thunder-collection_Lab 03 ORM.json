@@ -1,0 +1,80 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Lab 03 ORM",
+    "collectionId": "b1e90b30-5995-4022-b67b-ed62bba5ab57",
+    "dateExported": "2026-11-02T04:25:14.105Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "1186e047-0be4-4f88-9756-bfd18d468546",
+            "colId": "b1e90b30-5995-4022-b67b-ed62bba5ab57",
+            "containerId": "",
+            "name": "Create Department",
+            "url": "http://127.0.0.1:5000/api/departments",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-11-02T04:19:51.334Z",
+            "modified": "2026-11-02T04:19:51.334Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Information Technology\",",
+                    "  \"location\": \"Dallas\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "68c26a11-b3ee-430b-bc8a-beb562ee2c2e",
+            "colId": "b1e90b30-5995-4022-b67b-ed62bba5ab57",
+            "containerId": "",
+            "name": "Add Employee",
+            "url": "http://127.0.0.1:5000/api/departments/1/employees",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-11-02T04:21:04.198Z",
+            "modified": "2026-11-02T04:21:04.198Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Alice Smith\",",
+                    "  \"email\": \"alice@example.com\",",
+                    "  \"role\": \"Systems Engineer\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "9da2d602-888f-4c7b-9072-0413d5da58ed",
+            "colId": "b1e90b30-5995-4022-b67b-ed62bba5ab57",
+            "containerId": "",
+            "name": "Get All Departments",
+            "url": "http://127.0.0.1:5000/api/departments",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-11-02T04:21:51.295Z",
+            "modified": "2026-11-02T04:21:51.295Z",
+            "headers": []
+        },
+        {
+            "_id": "164db304-6512-4c6c-a34d-1519538595a9",
+            "colId": "b1e90b30-5995-4022-b67b-ed62bba5ab57",
+            "containerId": "",
+            "name": "Delete Department",
+            "url": "http://127.0.0.1:5000/api/departments/1",
+            "method": "DELETE",
+            "sortNum": 40000,
+            "created": "2026-11-02T04:24:07.697Z",
+            "modified": "2026-11-02T04:24:07.697Z",
+            "headers": []
+        }
+    ],
+    "ref": "iVFLLK-MkP_efIlxZGrpA0Ry9apUAHPt-KLvU4YeXj20phyiLF3KuQjfbSP4-P52fD2rfLKSGQk5U_tKYE9uvQ"
+}
