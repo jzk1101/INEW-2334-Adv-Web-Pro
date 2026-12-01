@@ -1,0 +1,20 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "(Local Env)",
+    "environmentId": "5f2f528b-0f8c-4044-bc60-7fa7c18b36a9",
+    "dateExported": "2026-12-01T05:44:37.529Z",
+    "version": "1.2",
+    "global": true,
+    "local": true,
+    "variables": [
+        {
+            "name": "userToken",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzk2MTEwMDM2fQ.rap2cvoFQqG2QUdEi8OYI95pKkwuIjNzA6mlp6NojkU"
+        },
+        {
+            "name": "adminToken",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwidXNlcm5hbWUiOiJ0ZXN0YWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3OTYxMTA1MjF9.64Ri7mBvzTSrZ8RYYIpgHjaPu--aFyhxFvl-Xlj10kI"
+        }
+    ],
+    "ref": "w9rof6YYXNdgW1f_rV0LBT1mUbpNAO0CTfx0j6Sw0YESxfN1XIIda0ymiSYjSq7G"
+}

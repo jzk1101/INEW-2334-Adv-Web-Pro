@@ -1,0 +1,181 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Lab-04-Auth",
+    "collectionId": "101bb0a1-a375-495e-b534-536e003c1062",
+    "dateExported": "2026-12-01T05:43:55.375Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "f7b66de6-0690-4de4-9443-a47ad72caa1c",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "Register User",
+            "url": "http://127.0.0.1:5000/api/auth/register",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-01T05:16:52.921Z",
+            "modified": "2026-12-01T05:16:52.921Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"testuser\",",
+                    "    \"password\": \"UserPass123!\",",
+                    "    \"role\": \"user\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "6f2bbd4b-0eba-45bc-b9c9-62e3f9eb113e",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "Register Admin",
+            "url": "http://127.0.0.1:5000/api/auth/register",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-01T05:17:59.470Z",
+            "modified": "2026-12-01T05:17:59.470Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"testadmin\",",
+                    "    \"password\": \"AdminPass123!\",",
+                    "    \"role\": \"admin\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "20fd4afb-0a73-4e09-8291-5b02e7b6717f",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "Login User",
+            "url": "http://127.0.0.1:5000/api/auth/login",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-01T05:22:00.722Z",
+            "modified": "2026-12-01T05:22:00.722Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"testuser\",",
+                    "    \"password\": \"UserPass123!\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{userToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "5ba31e32-18b8-4b91-b89c-bc6c3d3605b0",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "Profile without tokem",
+            "url": "http://127.0.0.1:5000/api/auth/profile",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-01T05:24:01.153Z",
+            "modified": "2026-12-01T05:24:01.153Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzk2MTEwMDM2fQ.rap2cvoFQqG2QUdEi8OYI95pKkwuIjNzA6mlp6NojkU"
+            }
+        },
+        {
+            "_id": "6b783bcd-9ce7-44cf-be16-275c4e50a4ee",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "Profile with token",
+            "url": "http://127.0.0.1:5000/api/auth/profile",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2026-12-01T05:28:28.829Z",
+            "modified": "2026-12-01T05:28:28.829Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzk2MTEwMDM2fQ.rap2cvoFQqG2QUdEi8OYI95pKkwuIjNzA6mlp6NojkU"
+            }
+        },
+        {
+            "_id": "c88b7540-fd1c-43ab-aa88-227606919fdc",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "User Attempt with Admin Token",
+            "url": "http://127.0.0.1:5000/api/admin/system-stats",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-12-01T05:36:42.478Z",
+            "modified": "2026-12-01T05:36:42.478Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzk2MTEwMDM2fQ.rap2cvoFQqG2QUdEi8OYI95pKkwuIjNzA6mlp6NojkU"
+            }
+        },
+        {
+            "_id": "09ddf731-85c7-4591-b5e8-5c984d54a3fa",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "Login Admin",
+            "url": "http://127.0.0.1:5000/api/auth/login",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-01T05:37:51.844Z",
+            "modified": "2026-12-01T05:37:51.844Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"testadmin\",",
+                    "    \"password\": \"AdminPass123!\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{adminToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "6a5d5195-967e-4dd2-a751-c706726435ee",
+            "colId": "101bb0a1-a375-495e-b534-536e003c1062",
+            "containerId": "",
+            "name": "Login with Admin Token as Admin",
+            "url": "http://127.0.0.1:5000/api/admin/system-stats",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-12-01T05:38:53.566Z",
+            "modified": "2026-12-01T05:38:53.566Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwidXNlcm5hbWUiOiJ0ZXN0YWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3OTYxMTA1MjF9.64Ri7mBvzTSrZ8RYYIpgHjaPu--aFyhxFvl-Xlj10kI"
+            }
+        }
+    ],
+    "ref": "HCY6tGC4FZU8Xk67H083YwjpoHcMfXo3cSXDyBI3yo_h-VuuR3ejGm14I8p6vAAtbfuu5N0DilUi9ZRLlwEr5Q"
+}
