@@ -1,0 +1,74 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "Final Project Env",
+    "environmentId": "233250cb-7eb7-46ff-af40-0bc5cc25cd28",
+    "dateExported": "2026-12-02T01:27:13.733Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "testUsername",
+            "value": ""
+        },
+        {
+            "name": "testPassword",
+            "value": "TestPassword123!"
+        },
+        {
+            "name": "testToken",
+            "value": ""
+        },
+        {
+            "name": "adminUsername",
+            "value": "admin"
+        },
+        {
+            "name": "adminPassword",
+            "value": "AdminPassword123!"
+        },
+        {
+            "name": "adminToken",
+            "value": ""
+        },
+        {
+            "name": "deleteProjectId",
+            "value": ""
+        },
+        {
+            "name": "testTaskId",
+            "value": "" 
+        },
+        {
+            "name": "testProjectId",
+            "value": ""
+        },
+        {
+            "name": "deleteTaskId",
+            "value": ""
+        },
+        {
+            "name": "otherUsername",
+            "value": ""
+        },
+        {
+            "name": "otherToken",
+            "value": ""
+        },
+        {
+            "name": "cascadeProjectId",
+            "value": ""
+        },
+        {
+            "name": "cascadeTaskId1",
+            "value": ""
+        },
+        {
+            "name": "cascadeTaskId2",
+            "value": ""
+        },
+        {
+            "name": "expiredToken",
+            "value": ""
+        }
+    ],
+    "ref": "FHwoWDX6gkvlciJ-vayk79_NMDVoHtWECBEpH1gAivmdyM9H9e_y_wsyxBuhwky-RE3VEaZZJkaCkHMio2_Tow"
+}

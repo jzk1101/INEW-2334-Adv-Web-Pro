@@ -1,0 +1,2612 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Final project API",
+    "collectionId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+    "dateExported": "2026-12-02T01:19:37.823Z",
+    "version": "1.4",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "56d905d4-8def-4b37-99a2-88b87c0926fa",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Register User",
+            "url": "http://127.0.0.1:5000/api/register",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-01T08:09:14.562Z",
+            "modified": "2026-12-01T08:09:14.562Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"testUser\",",
+                    "    \"password\": \"TestPassword123!\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.user.username",
+                    "action": "setto",
+                    "value": "{{testUsername}}"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.user.role",
+                    "action": "equal",
+                    "value": "user"
+                }
+            ]
+        },
+        {
+            "_id": "e44e5d54-522e-442d-9427-221184cea334",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Duplicate User",
+            "url": "http://127.0.0.1:5000/api/register",
+            "method": "POST",
+            "sortNum": 15000,
+            "created": "2026-12-01T08:20:09.017Z",
+            "modified": "2026-12-01T08:20:09.017Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"{{testUsername}}\",",
+                    "    \"password\": \"{{testPassword}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Username already exists"
+                }
+            ]
+        },
+        {
+            "_id": "4b9d69fa-2acf-45c8-9202-f2e1d30287c6",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Register - Missing User",
+            "url": "http://127.0.0.1:5000/api/register",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-01T08:12:34.642Z",
+            "modified": "2026-12-01T08:12:34.642Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"password\": \"TestPassword123!\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Username is required"
+                }
+            ]
+        },
+        {
+            "_id": "b0f1108c-9d18-4bac-b60d-9fd4cdde7203",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Register - Short Password",
+            "url": "http://127.0.0.1:5000/api/register",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-01T08:15:37.268Z",
+            "modified": "2026-12-01T08:15:37.269Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"shortpassworduser\",",
+                    "    \"password\": \"abc123\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Password must be at least 8 characters"
+                }
+            ]
+        },
+        {
+            "_id": "2d7087b3-fd58-480b-9c0e-2bad64bf8198",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Register - Admin Role Attempt",
+            "url": "http://127.0.0.1:5000/api/register",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-01T08:16:23.806Z",
+            "modified": "2026-12-01T08:16:23.806Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"fakeadmin_{{#date}}\",",
+                    "    \"password\": \"TestPassword123!\",",
+                    "    \"role\": \"admin\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.user.role",
+                    "action": "equal",
+                    "value": "user"
+                }
+            ]
+        },
+        {
+            "_id": "cc470aba-c60b-4d59-8474-afc139818535",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Login User Request",
+            "url": "http://127.0.0.1:5000/api/login",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-01T08:25:02.825Z",
+            "modified": "2026-12-01T08:25:02.825Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"{{testUsername}}\",",
+                    "    \"password\": \"{{testPassword}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{testToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "3880860d-6174-4c0e-b671-043228ff603f",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Login - Incorrect Password",
+            "url": "http://127.0.0.1:5000/api/login",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-01T08:26:03.676Z",
+            "modified": "2026-12-01T08:26:03.676Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"{{testUsername}}\",",
+                    "    \"password\": \"WrongPassword123\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Invalid credentials"
+                }
+            ]
+        },
+        {
+            "_id": "19a76197-fd80-4b25-bb4b-ffe77ad0a93d",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Login - Nonexistent User",
+            "url": "http://127.0.0.1:5000/api/login",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-01T08:26:33.165Z",
+            "modified": "2026-12-01T08:26:33.165Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"nonexistent_{{#date}}\",",
+                    "    \"password\": \"{{testPassword}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Invalid credentials"
+                }
+            ]
+        },
+        {
+            "_id": "845ce856-7624-44d1-9d4b-fe73416a3306",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Login - Missing Username",
+            "url": "http://127.0.0.1:5000/api/login",
+            "method": "POST",
+            "sortNum": 90000,
+            "created": "2026-12-01T08:26:57.168Z",
+            "modified": "2026-12-01T08:26:57.168Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"password\": \"{{testPassword}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Username is required"
+                }
+            ]
+        },
+        {
+            "_id": "180984b0-f2ff-4c2d-b25d-ecdb8ac804db",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Login - Missing Password",
+            "url": "http://127.0.0.1:5000/api/login",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-12-01T08:27:20.424Z",
+            "modified": "2026-12-01T08:27:20.424Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"{{testUsername}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Password is required"
+                }
+            ]
+        },
+        {
+            "_id": "f1ad152d-b5a1-4ddd-9713-c29e67cf8476",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Profile - Valid Token",
+            "url": "http://127.0.0.1:5000/api/profile",
+            "method": "GET",
+            "sortNum": 110000,
+            "created": "2026-12-01T08:29:10.218Z",
+            "modified": "2026-12-01T08:29:10.218Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "2cc7b261-cc82-4e31-8eb6-8a83ee0ed882",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Profile - Missing Token",
+            "url": "http://127.0.0.1:5000/api/profile",
+            "method": "GET",
+            "sortNum": 120000,
+            "created": "2026-12-01T08:30:14.217Z",
+            "modified": "2026-12-01T08:30:14.217Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token is missing"
+                }
+            ]
+        },
+        {
+            "_id": "bf292b44-5375-47f0-a29d-c2774a64ff23",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Profile - Invalid Token",
+            "url": "http://127.0.0.1:5000/api/profile",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2026-12-01T08:30:28.594Z",
+            "modified": "2026-12-01T08:30:28.594Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "1"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Invalid token"
+                }
+            ]
+        },
+        {
+            "_id": "a859fa03-7fc2-4459-a2da-881f918c00e3",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Login Admin",
+            "url": "http://127.0.0.1:5000/api/login",
+            "method": "POST",
+            "sortNum": 140000,
+            "created": "2026-12-01T08:34:19.088Z",
+            "modified": "2026-12-01T08:34:19.088Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"{{adminUsername}}\",",
+                    "    \"password\": \"{{adminPassword}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{adminToken}}"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.user.role",
+                    "action": "equal",
+                    "value": "admin"
+                }
+            ]
+        },
+        {
+            "_id": "9e966f36-6abb-4814-a1c5-ae5e1abaa323",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Profile - Admin",
+            "url": "http://127.0.0.1:5000/api/profile",
+            "method": "GET",
+            "sortNum": 150000,
+            "created": "2026-12-01T08:35:45.037Z",
+            "modified": "2026-12-01T08:35:45.037Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.username",
+                    "action": "equal",
+                    "value": "admin"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.role",
+                    "action": "equal",
+                    "value": "admin"
+                }
+            ]
+        },
+        {
+            "_id": "6d9d98b6-fc42-4e36-8823-2beb4f6a5b6c",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Project",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "POST",
+            "sortNum": 160000,
+            "created": "2026-12-01T08:40:05.559Z",
+            "modified": "2026-12-01T08:40:05.559Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Home Lab Project\",",
+                    "    \"description\": \"Deploy monitoring services on Proxmox\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{testProjectId}}"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.title",
+                    "action": "equal",
+                    "value": "Home Lab Project"
+                }
+            ]
+        },
+        {
+            "_id": "01761d98-cada-4cbb-8683-9aa72efc4966",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Project - Missing Title",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "POST",
+            "sortNum": 170000,
+            "created": "2026-12-01T08:41:35.747Z",
+            "modified": "2026-12-01T08:41:35.747Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"description\": \"Project without a title\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Title is required"
+                }
+            ]
+        },
+        {
+            "_id": "c0470ea3-e107-4138-895d-f7a5d75f3e5b",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Project - Missing Token",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "POST",
+            "sortNum": 180000,
+            "created": "2026-12-01T08:42:30.642Z",
+            "modified": "2026-12-01T08:42:30.642Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Project\",",
+                    "    \"description\": \"This request should fail\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "08b5dd27-0a12-4d56-b496-819e76f761bf",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "List Projects - User",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "GET",
+            "sortNum": 190000,
+            "created": "2026-12-01T08:43:09.993Z",
+            "modified": "2026-12-01T08:43:09.993Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"data\": [",
+                    "        {",
+                    "            \"id\": 1,",
+                    "            \"title\": \"Home Lab Project\",",
+                    "            \"description\": \"Deploy monitoring services on Proxmox\",",
+                    "            \"user_id\": 3",
+                    "        }",
+                    "    ]",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            }
+        },
+        {
+            "_id": "14066e0d-cd3e-416f-9c28-0f4d898265a6",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "List Projects - Admin",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "GET",
+            "sortNum": 200000,
+            "created": "2026-12-01T08:43:35.959Z",
+            "modified": "2026-12-01T08:43:35.959Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "d29d77fb-881b-49f5-a56a-1a1440e6cd2c",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Project - Owner",
+            "url": "http://127.0.0.1:5000/api/projects/{{testProjectId}}",
+            "method": "PUT",
+            "sortNum": 270000,
+            "created": "2026-12-01T19:52:05.413Z",
+            "modified": "2026-12-01T19:52:05.413Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Updated Home Lab Project\",",
+                    "    \"description\": \"Deploy Prometheus and Grafana on Proxmox\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.title",
+                    "action": "equal",
+                    "value": "Updated Home Lab Project"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.id",
+                    "action": "equal",
+                    "value": "{{testProjectId}}"
+                }
+            ]
+        },
+        {
+            "_id": "dd391c3a-e57c-47b9-802e-89347e3d483c",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Project - Admin",
+            "url": "http://127.0.0.1:5000/api/projects/{{testProjectId}}",
+            "method": "PUT",
+            "sortNum": 280000,
+            "created": "2026-12-01T19:52:38.993Z",
+            "modified": "2026-12-01T19:52:38.993Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Admin Updated Project\",",
+                    "    \"description\": \"Project reviewed by administrator\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.title",
+                    "action": "equal",
+                    "value": "Admin Updated Project"
+                }
+            ]
+        },
+        {
+            "_id": "583138da-a51d-49dc-852d-a3df48b8be04",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Project - Missing Title",
+            "url": "http://127.0.0.1:5000/api/projects/{{testProjectId}}",
+            "method": "PUT",
+            "sortNum": 290000,
+            "created": "2026-12-01T20:05:12.709Z",
+            "modified": "2026-12-01T20:05:12.709Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"description\": \"Updated description\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Title is required"
+                }
+            ]
+        },
+        {
+            "_id": "ba08f60a-916a-41e3-8060-0370b24d9ab5",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Project - Not Found",
+            "url": "http://127.0.0.1:5000/api/projects/999999",
+            "method": "PUT",
+            "sortNum": 300000,
+            "created": "2026-12-01T20:06:18.254Z",
+            "modified": "2026-12-01T20:06:18.254Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Nonexistent Project\",",
+                    "    \"description\": \"This request should fail\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Project not found"
+                }
+            ]
+        },
+        {
+            "_id": "d359322b-cdfc-4fd9-a27f-130bf8932319",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Project - Missing Token",
+            "url": "http://127.0.0.1:5000/api/projects/{{testProjectId}}",
+            "method": "PUT",
+            "sortNum": 310000,
+            "created": "2026-12-01T20:07:24.460Z",
+            "modified": "2026-12-01T20:07:24.460Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Update\",",
+                    "    \"description\": \"This request should fail\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token is missing"
+                }
+            ]
+        },
+        {
+            "_id": "06e76452-9253-4dc2-a3f9-369f9d38ba7e",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Project - For Deletion",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "POST",
+            "sortNum": 330000,
+            "created": "2026-12-01T20:09:58.490Z",
+            "modified": "2026-12-01T20:09:58.490Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Temporary Project\",",
+                    "    \"description\": \"Project created for deletion testing\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{deleteProjectId}}"
+                }
+            ]
+        },
+        {
+            "_id": "fc2703d2-43d6-4265-ba42-d9d4c4405789",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Project - Missing Token",
+            "url": "http://127.0.0.1:5000/api/projects/{{deleteProjectId}}",
+            "method": "DELETE",
+            "sortNum": 340000,
+            "created": "2026-12-01T20:11:02.592Z",
+            "modified": "2026-12-01T20:11:02.592Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Temporary Project\",",
+                    "    \"description\": \"Project created for deletion testing\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token is missing"
+                }
+            ]
+        },
+        {
+            "_id": "caefcf0f-1169-48cc-a904-a4e814ad0186",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Project - Owner",
+            "url": "http://127.0.0.1:5000/api/projects/{{deleteProjectId}}",
+            "method": "DELETE",
+            "sortNum": 350000,
+            "created": "2026-12-01T20:11:58.201Z",
+            "modified": "2026-12-01T20:11:58.201Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.message",
+                    "action": "equal",
+                    "value": "Project deleted successfully"
+                }
+            ]
+        },
+        {
+            "_id": "1d2f6afb-6733-4285-9bb4-e5ed44731a26",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Project - Not Found",
+            "url": "http://127.0.0.1:5000/api/projects/{{deleteProjectId}}",
+            "method": "DELETE",
+            "sortNum": 360000,
+            "created": "2026-12-01T20:20:20.595Z",
+            "modified": "2026-12-01T20:20:20.595Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            }
+        },
+        {
+            "_id": "63f11b31-08fb-4c1d-adfd-c7052599f86f",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Project - For Admin Deletion",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "POST",
+            "sortNum": 370000,
+            "created": "2026-12-01T20:20:58.206Z",
+            "modified": "2026-12-01T20:20:58.206Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Admin Deletion Test\",",
+                    "    \"description\": \"User-owned project to be deleted by an administrator\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{deleteProjectId}}"
+                }
+            ]
+        },
+        {
+            "_id": "cb038128-fc04-4052-991f-0f8427c8c451",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Project - Admin",
+            "url": "http://127.0.0.1:5000/api/projects/{{deleteProjectId}}",
+            "method": "DELETE",
+            "sortNum": 390000,
+            "created": "2026-12-01T20:24:26.362Z",
+            "modified": "2026-12-01T20:24:26.362Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.message",
+                    "action": "equal",
+                    "value": "Project deleted successfully"
+                }
+            ]
+        },
+        {
+            "_id": "d56c14c9-68c6-4337-a1c1-af6716941a12",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 410000,
+            "created": "2026-12-01T20:33:35.136Z",
+            "modified": "2026-12-01T20:33:35.136Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Install Prometheus\",",
+                    "    \"description\": \"Configure monitoring on Proxmox\",",
+                    "    \"status\": \"pending\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{testTaskId}}"
+                }
+            ]
+        },
+        {
+            "_id": "b573b948-6a0a-410c-8749-ce57d6034e16",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - Missing Title",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 430000,
+            "created": "2026-12-01T20:34:15.731Z",
+            "modified": "2026-12-01T20:34:15.731Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"description\": \"Task without a title\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Title is required"
+                }
+            ]
+        },
+        {
+            "_id": "4801cf8f-376c-4dbd-af03-72795bd961b9",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - Invalid Status",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 450000,
+            "created": "2026-12-01T20:34:55.307Z",
+            "modified": "2026-12-01T20:34:55.307Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Install Grafana\",",
+                    "    \"status\": \"unknown\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Invalid task status"
+                }
+            ]
+        },
+        {
+            "_id": "e912f6fb-bd57-4788-be23-20a3ae009501",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - Invalid Project ID",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 460000,
+            "created": "2026-12-01T20:35:30.799Z",
+            "modified": "2026-12-01T20:35:30.799Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "    \"title\": \"Install Grafana\",\r",
+                    "    \"project_id\": \"invalid\"\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Valid project ID is required"
+                }
+            ]
+        },
+        {
+            "_id": "0669eb09-eae7-4ba4-a5d5-a5239c6f3582",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - Project Not Found",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 470000,
+            "created": "2026-12-01T20:36:15.696Z",
+            "modified": "2026-12-01T20:36:15.696Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Install Grafana\",",
+                    "    \"project_id\": 999999",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Project not found"
+                }
+            ]
+        },
+        {
+            "_id": "50b4e4df-a797-4fee-ad60-4ab82e4a9ab4",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - Missing Token",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 480000,
+            "created": "2026-12-01T20:36:45.517Z",
+            "modified": "2026-12-01T20:36:45.517Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Task\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token is missing"
+                }
+            ]
+        },
+        {
+            "_id": "e4950787-d57f-44da-8fcb-74de13ff9f4f",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "List Tasks - User",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "GET",
+            "sortNum": 490000,
+            "created": "2026-12-01T20:37:09.434Z",
+            "modified": "2026-12-01T20:37:09.434Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "2f0377ec-78aa-4d77-be10-6b1399f6ce4c",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "List Tasks - Admin",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "GET",
+            "sortNum": 500000,
+            "created": "2026-12-01T20:37:37.941Z",
+            "modified": "2026-12-01T20:37:37.941Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "911c7409-1b5f-4273-8134-4607a740fbe1",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Get Task - Owner",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "GET",
+            "sortNum": 520000,
+            "created": "2026-12-01T20:42:02.983Z",
+            "modified": "2026-12-01T20:42:02.983Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"data\": {",
+                    "        \"id\": 1,",
+                    "        \"title\": \"Install Prometheus\",",
+                    "        \"description\": \"Configure monitoring on Proxmox\",",
+                    "        \"status\": \"pending\",",
+                    "        \"user_id\": 3,",
+                    "        \"project_id\": 3",
+                    "    }",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.id",
+                    "action": "equal",
+                    "value": "{{testTaskId}}"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.title",
+                    "action": "equal",
+                    "value": "Install Prometheus"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.project_id",
+                    "action": "equal",
+                    "value": "{{testProjectId}}"
+                }
+            ]
+        },
+        {
+            "_id": "98e6e152-37af-482d-be81-606178ae5ea5",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Get Task - Admin",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "GET",
+            "sortNum": 530000,
+            "created": "2026-12-01T22:02:54.791Z",
+            "modified": "2026-12-01T22:02:54.791Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.id",
+                    "action": "equal",
+                    "value": "{{testTaskId}}"
+                }
+            ]
+        },
+        {
+            "_id": "0d4aae9c-3d15-4212-a3be-4e237f1a3d2e",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Get Task - Not Found",
+            "url": "http://127.0.0.1:5000/api/tasks/999999",
+            "method": "GET",
+            "sortNum": 540000,
+            "created": "2026-12-01T22:04:58.456Z",
+            "modified": "2026-12-01T22:04:58.456Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Task not found"
+                }
+            ]
+        },
+        {
+            "_id": "3581da23-c588-4849-8a66-513be69f1870",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Get Task - Missing Token",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "GET",
+            "sortNum": 550000,
+            "created": "2026-12-01T22:06:01.280Z",
+            "modified": "2026-12-01T22:06:01.280Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token is missing"
+                }
+            ]
+        },
+        {
+            "_id": "f3d672be-ca63-450d-92d1-c1a73e0900b7",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Task - Owner",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "PUT",
+            "sortNum": 570000,
+            "created": "2026-12-01T22:08:07.386Z",
+            "modified": "2026-12-01T22:08:07.386Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Install Prometheus and Grafana\",",
+                    "    \"description\": \"Configure monitoring and dashboards\",",
+                    "    \"status\": \"in_progress\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.title",
+                    "action": "equal",
+                    "value": "Install Prometheus and Grafana"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.status",
+                    "action": "equal",
+                    "value": "in_progress"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.id",
+                    "action": "equal",
+                    "value": "{{testTaskId}}"
+                }
+            ]
+        },
+        {
+            "_id": "3bb83321-2531-432d-bea7-c67e5dccbb8d",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Task - Admin",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "PUT",
+            "sortNum": 580000,
+            "created": "2026-12-01T22:09:27.145Z",
+            "modified": "2026-12-01T22:09:27.145Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Install Prometheus and Grafana\",",
+                    "    \"description\": \"Monitoring deployment verified by administrator\",",
+                    "    \"status\": \"completed\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.status",
+                    "action": "equal",
+                    "value": "completed"
+                }
+            ]
+        },
+        {
+            "_id": "8f9cbf9a-b1b2-4c7a-9c51-686544946ee6",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Task - Missing Title",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "PUT",
+            "sortNum": 590000,
+            "created": "2026-12-01T22:10:32.098Z",
+            "modified": "2026-12-01T22:10:32.098Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"status\": \"completed\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Title is required"
+                }
+            ]
+        },
+        {
+            "_id": "2434da35-0393-4c11-93ff-5c33c4fccb12",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Task - Invalid Status",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "PUT",
+            "sortNum": 610000,
+            "created": "2026-12-01T22:11:12.829Z",
+            "modified": "2026-12-01T22:11:12.829Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Install Prometheus\",",
+                    "    \"status\": \"unknown\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Invalid task status"
+                }
+            ]
+        },
+        {
+            "_id": "016d5b89-83a8-4d94-905f-eb6646e9d611",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Task - Not Found",
+            "url": "http://127.0.0.1:5000/api/tasks/999999",
+            "method": "PUT",
+            "sortNum": 620000,
+            "created": "2026-12-01T22:11:57.352Z",
+            "modified": "2026-12-01T22:11:57.352Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Task not found"
+                }
+            ]
+        },
+        {
+            "_id": "ba1186a8-b493-47fb-99e7-2ebae2dd3546",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Task - Missing Token",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "PUT",
+            "sortNum": 630000,
+            "created": "2026-12-01T22:12:34.880Z",
+            "modified": "2026-12-01T22:12:34.880Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Update\",",
+                    "    \"status\": \"completed\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token is missing"
+                }
+            ]
+        },
+        {
+            "_id": "5dece0e0-3c8d-4091-adaa-17c9a22fbecd",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - For Deletion",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 640000,
+            "created": "2026-12-01T22:16:15.194Z",
+            "modified": "2026-12-01T22:16:15.194Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Temporary Task\",",
+                    "    \"description\": \"Task created for deletion testing\",",
+                    "    \"status\": \"pending\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{deleteTaskId}}"
+                }
+            ]
+        },
+        {
+            "_id": "a814e43e-cb7c-449b-9ac8-25ff2125420b",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Task - Missing Token",
+            "url": "http://127.0.0.1:5000/api/tasks/{{deleteTaskId}}",
+            "method": "DELETE",
+            "sortNum": 650000,
+            "created": "2026-12-01T22:17:46.722Z",
+            "modified": "2026-12-01T22:17:46.722Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token is missing"
+                }
+            ]
+        },
+        {
+            "_id": "bb056327-bdc2-41e4-b7a7-e9b571f3c074",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Task - Owner",
+            "url": "http://127.0.0.1:5000/api/tasks/{{deleteTaskId}}",
+            "method": "DELETE",
+            "sortNum": 660000,
+            "created": "2026-12-01T22:18:31.394Z",
+            "modified": "2026-12-01T22:18:31.394Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"message\": \"Task deleted successfully\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.messasge",
+                    "action": "equal",
+                    "value": "Task deleted sucessfully"
+                }
+            ]
+        },
+        {
+            "_id": "87acacdd-89ce-464c-ae7e-fd8b5a1309ba",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - For Admin Deletion",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 670000,
+            "created": "2026-12-01T22:19:42.435Z",
+            "modified": "2026-12-01T22:19:42.435Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Admin Deletion Test\",",
+                    "    \"description\": \"User-owned task to be deleted by an administrator\",",
+                    "    \"status\": \"pending\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data.id",
+                    "action": "equal",
+                    "value": "{{deleteTaskId}}"
+                }
+            ]
+        },
+        {
+            "_id": "060c210b-1e2a-4350-a664-aa0e476da728",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Task - Admin",
+            "url": "http://127.0.0.1:5000/api/tasks/{{deleteTaskId}}",
+            "method": "DELETE",
+            "sortNum": 680000,
+            "created": "2026-12-01T22:20:35.561Z",
+            "modified": "2026-12-01T22:20:35.561Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{adminToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.message",
+                    "action": "equal",
+                    "value": "Task deleted successfully"
+                }
+            ]
+        },
+        {
+            "_id": "fb13b8cc-3adc-4c49-aecd-2c31e56fd851",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Register Second User",
+            "url": "http://127.0.0.1:5000/api/register",
+            "method": "POST",
+            "sortNum": 690000,
+            "created": "2026-12-01T22:24:33.109Z",
+            "modified": "2026-12-01T22:24:33.109Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"otheruser_{{#date}}\",",
+                    "    \"password\": \"{{testPassword}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.user.username",
+                    "action": "setto",
+                    "value": "{{otherUsername}}"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.user.role",
+                    "action": "equal",
+                    "value": "user"
+                }
+            ]
+        },
+        {
+            "_id": "00ade894-df6c-4c9d-a231-6960d3013f35",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Login Second User",
+            "url": "http://127.0.0.1:5000/api/login",
+            "method": "POST",
+            "sortNum": 710000,
+            "created": "2026-12-01T22:25:54.405Z",
+            "modified": "2026-12-01T22:25:54.405Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"username\": \"{{otherUsername}}\",",
+                    "    \"password\": \"{{testPassword}}\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{otherToken}}"
+                }
+            ]
+        },
+        {
+            "_id": "5d533f0d-1cd4-4b6d-83e2-833a7938c1d1",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Get Project - Forbidden",
+            "url": "http://127.0.0.1:5000//api/projects/{{testProjectId}}",
+            "method": "GET",
+            "sortNum": 720000,
+            "created": "2026-12-01T22:26:55.646Z",
+            "modified": "2026-12-01T22:26:55.646Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "88774541-0101-4de6-811e-3fc8f6980fd8",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Project - Forbidden",
+            "url": "http://127.0.0.1:5000//api/projects/{{testProjectId}}",
+            "method": "PUT",
+            "sortNum": 730000,
+            "created": "2026-12-01T22:28:28.476Z",
+            "modified": "2026-12-01T22:28:28.476Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "54e9805c-68c5-4571-bf7a-eb5808319f63",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Project - Forbidden",
+            "url": "http://127.0.0.1:5000//api/projects/{{testProjectId}}",
+            "method": "PUT",
+            "sortNum": 740000,
+            "created": "2026-12-01T22:28:56.009Z",
+            "modified": "2026-12-01T22:28:56.009Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Project Update\",",
+                    "    \"description\": \"This request should fail\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "64dc0ceb-3730-43fc-b2c2-a83acde59647",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Get Task - Forbidden",
+            "url": "http://127.0.0.1:5000//api/tasks/{{testTaskId}}",
+            "method": "DELETE",
+            "sortNum": 750000,
+            "created": "2026-12-01T22:30:52.266Z",
+            "modified": "2026-12-01T22:30:52.266Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Task Update\",",
+                    "    \"status\": \"completed\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "2d3ecb36-6058-4bd2-ba58-a882f87fae03",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Update Task - Forbidden",
+            "url": "http://127.0.0.1:5000//api/tasks/{{testTaskId}}",
+            "method": "PUT",
+            "sortNum": 760000,
+            "created": "2026-12-01T22:31:20.648Z",
+            "modified": "2026-12-01T22:31:20.648Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Task Update\",",
+                    "    \"status\": \"completed\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "190d803d-23a2-4630-b02e-6cc1876bfbd3",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Delete Task - Forbidden",
+            "url": "http://127.0.0.1:5000/api/tasks/{{testTaskId}}",
+            "method": "PUT",
+            "sortNum": 770000,
+            "created": "2026-12-01T22:31:43.515Z",
+            "modified": "2026-12-01T22:31:43.515Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Task Update\",",
+                    "    \"status\": \"completed\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "6e97d46d-4fa0-4e41-a8f5-1b9d19334df0",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Create Task - Forbidden",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "GET",
+            "sortNum": 780000,
+            "created": "2026-12-01T22:31:59.275Z",
+            "modified": "2026-12-01T22:31:59.275Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.data",
+                    "action": "equal",
+                    "value": "[]"
+                }
+            ]
+        },
+        {
+            "_id": "58fb5159-1793-4024-8a65-4f384b7799be",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "List Projects - Second User",
+            "url": "http://127.0.0.1:5000//api/tasks",
+            "method": "POST",
+            "sortNum": 790000,
+            "created": "2026-12-01T22:34:05.826Z",
+            "modified": "2026-12-01T22:34:05.826Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Task\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "e2ea14a8-f8a6-4c0e-b404-f30c4c44cae4",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "List Tasks - Second User",
+            "url": "http://127.0.0.1:5000//api/tasks",
+            "method": "POST",
+            "sortNum": 800000,
+            "created": "2026-12-01T22:35:54.781Z",
+            "modified": "2026-12-01T22:35:54.781Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Unauthorized Task\",",
+                    "    \"project_id\": {{testProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{otherToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Access denied"
+                }
+            ]
+        },
+        {
+            "_id": "35bc2bb9-38c2-40e1-ba69-a97f0b1aeae7",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Cascade - Create Project",
+            "url": "http://127.0.0.1:5000/api/projects",
+            "method": "POST",
+            "sortNum": 805000,
+            "created": "2026-12-01T22:41:11.368Z",
+            "modified": "2026-12-01T22:41:11.368Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Cascade Test Project\",",
+                    "    \"description\": \"Verify cascading task deletion\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{cascadeProjectId}}"
+                }
+            ]
+        },
+        {
+            "_id": "813aa39e-790a-4954-a95d-dca0b4b6ed95",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Cascade - Create Task 1",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 810000,
+            "created": "2026-12-01T22:40:04.761Z",
+            "modified": "2026-12-01T22:40:04.761Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Cascade Task 1\",",
+                    "    \"description\": \"First dependent task\",",
+                    "    \"project_id\": {{cascadeProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{cascadeTaskId1}}"
+                }
+            ]
+        },
+        {
+            "_id": "c54a780e-84e7-4195-bf21-ff7e40277bdd",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Cascade - Create Task 2",
+            "url": "http://127.0.0.1:5000/api/tasks",
+            "method": "POST",
+            "sortNum": 820000,
+            "created": "2026-12-01T22:43:11.996Z",
+            "modified": "2026-12-01T22:43:11.996Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "    \"title\": \"Cascade Task 2\",",
+                    "    \"description\": \"Second dependent task\",",
+                    "    \"project_id\": {{cascadeProjectId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.data.id",
+                    "action": "setto",
+                    "value": "{{cascadeTaskId2}}"
+                }
+            ]
+        },
+        {
+            "_id": "b3f34472-6158-4518-93c7-bf969ece8492",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Cascade - Delete Project",
+            "url": "http://127.0.0.1:5000/api/projects/{{cascadeProjectId}}",
+            "method": "DELETE",
+            "sortNum": 830000,
+            "created": "2026-12-01T22:44:24.326Z",
+            "modified": "2026-12-01T22:44:24.326Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.message",
+                    "action": "equal",
+                    "value": "Project deleted successfully"
+                }
+            ]
+        },
+        {
+            "_id": "f8014b22-45d2-4baf-811d-e87620bc5c53",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Cascade - Verify Project Deleted",
+            "url": "http://127.0.0.1:5000/api/projects/{{cascadeProjectId}}",
+            "method": "DELETE",
+            "sortNum": 840000,
+            "created": "2026-12-01T22:45:12.615Z",
+            "modified": "2026-12-01T22:45:12.615Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Project not found"
+                }
+            ]
+        },
+        {
+            "_id": "4dc8c927-f8be-46d6-a379-3f7e7583c8e3",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Cascade - Verify Task 1 Deleted",
+            "url": "http://127.0.0.1:5000/api/tasks/{{cascadeTaskId2}}",
+            "method": "DELETE",
+            "sortNum": 850000,
+            "created": "2026-12-01T23:43:10.600Z",
+            "modified": "2026-12-01T23:43:10.601Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Task not found"
+                }
+            ]
+        },
+        {
+            "_id": "31ad21d9-9429-49df-9d3b-80ff167deb83",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Cascade - Verify Task 2 Deleted",
+            "url": "http://127.0.0.1:5000/api/tasks/{{cascadeTaskId1}}",
+            "method": "DELETE",
+            "sortNum": 860000,
+            "created": "2026-12-01T23:43:47.069Z",
+            "modified": "2026-12-01T23:43:47.069Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{testToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Task not found"
+                }
+            ]
+        },
+        {
+            "_id": "491aaecc-1560-4eba-87a0-f41e2d1940c8",
+            "colId": "aeae05f7-c60c-411c-b27d-818c93ced3f2",
+            "containerId": "",
+            "name": "Profile - Expired Token",
+            "url": "http://127.0.0.1:5000/api/profile",
+            "method": "GET",
+            "sortNum": 870000,
+            "created": "2026-12-01T23:46:25.010Z",
+            "modified": "2026-12-01T23:46:25.010Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{expiredToken}}"
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "equal",
+                    "value": "Token has expired"
+                }
+            ]
+        }
+    ],
+    "ref": "oxHeiJsd9lP6aXkuYhKZRUkBZBzBbShVhWQ6bwLC-6CAFlHRe6MEp_FsAhVV7cZzPjlUzo3dzibIlU_k7r27nQ"
+}
